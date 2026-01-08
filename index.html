@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ДОМ - Концепция</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #8B4513;
+            background: linear-gradient(to right, #f9f3e9, #e8dfd0);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #8B4513;
+            background-image: linear-gradient(45deg, #A0522D 25%, transparent 25%), 
+                              linear-gradient(-45deg, #A0522D 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #A0522D 75%), 
+                              linear-gradient(-45deg, transparent 75%, #A0522D 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            color: #5D4037;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h2 {
+            color: #8B4513;
+            border-bottom: 2px solid #D7CCC8;
+            padding-bottom: 10px;
+            margin: 30px 0 15px 0;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2::before {
+            content: "🏠";
+            font-size: 1.5rem;
+        }
+        
+        h3 {
+            color: #A0522D;
+            margin: 20px 0 10px 0;
+            font-size: 1.3rem;
+        }
+        
+        .section {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #D7CCC8;
+        }
+        
+        .dictionary-entry {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .dictionary-icon {
+            font-size: 2rem;
+            min-width: 50px;
+            text-align: center;
+            color: #8B4513;
+        }
+        
+        .dictionary-title {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .definition {
+            margin-left: 20px;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 10px;
+        }
+        
+        .definition::before {
+            content: "•";
+            color: #8B4513;
+            font-weight: bold;
+            position: absolute;
+            left: -10px;
+        }
+        
+        .proverbs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .proverb-block {
+            background-color: #FFF8F0;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #E8DFD0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .proverb-block:hover {
+            transform: translateY(-5px);
+        }
+        
+        .proverb-block h3 {
+            margin-top: 0;
+            color: #8B4513;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .proverb-list {
+            list-style-type: none;
+        }
+        
+        .proverb-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #E8DFD0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .proverb-list li::before {
+            content: "🏡";
+            position: absolute;
+            left: 0;
+        }
+        
+        .quote {
+            font-style: italic;
+            padding: 25px;
+            background-color: #F5F0E6;
+            border-left: 4px solid #8B4513;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+        }
+        
+        .quote::before {
+            content: "❝";
+            font-size: 3rem;
+            color: #D7CCC8;
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            opacity: 0.5;
+        }
+        
+        .quote-author {
+            text-align: right;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #666;
+        }
+        
+        .culture-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .culture-category {
+            flex: 1;
+            min-width: 300px;
+            background-color: #FFF8F0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+        }
+        
+        .artwork-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .artwork {
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            background: #f9f9f9;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .artwork:hover {
+            transform: scale(1.03);
+        }
+        
+        .artwork img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .artwork-placeholder {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #D7CCC8, #BCAAA4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #5D4037;
+            font-size: 2rem;
+        }
+        
+        .artwork-caption {
+            padding: 10px;
+            background: white;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .work-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .work-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed #E8DFD0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .work-list li::before {
+            content: "🎵";
+            font-size: 1.2rem;
+        }
+        
+        .work-list.film li::before {
+            content: "🎬";
+        }
+        
+        .work-list.art li::before {
+            content: "🎨";
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            background: linear-gradient(45deg, #D7CCC8, #BCAAA4);
+        }
+        
+        .gallery-item:hover .gallery-image {
+            transform: scale(1.05);
+        }
+        
+        .gallery-caption {
+            padding: 10px;
+            background: white;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            border-top: 2px solid #D7CCC8;
+            color: #666;
+            font-size: 0.9rem;
+            background-color: #FFF8F0;
+            border-radius: 8px;
+        }
+        
+        .home-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .proverbs, .culture-section, .artwork-grid, .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .dictionary-entry {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        .section-icon {
+            float: right;
+            font-size: 4rem;
+            opacity: 0.1;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .proverb-image {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #E8DFD0;
+            background: linear-gradient(45deg, #D7CCC8, #BCAAA4);
+        }
+        
+        .placeholder-text {
+            font-size: 1.2rem;
+            color: #5D4037;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* Простые CSS-иконки для картинок */
+        .icon-house {
+            width: 100px;
+            height: 100px;
+            background: #8B4513;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .icon-house::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 40px solid #5D4037;
+        }
+        
+        .icon-house::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            left: 35px;
+            width: 30px;
+            height: 40px;
+            background: #D7CCC8;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-background"></div>
+        <h1>ДОМ</h1>
+        <div style="position: relative; z-index: 1;">
+            <div style="font-size: 1.2rem; color: #795548; margin-top: 10px;">
+                «Там, где сердце, там и дом»
+            </div>
+        </div>
+    </header>
+
+    <div class="section">
+        <div class="section-icon">📚</div>
+        <h2>Толковые словари</h2>
+        
+        <div class="dictionary-entry">
+            <div class="dictionary-icon">📚</div>
+            <div>
+                <div class="dictionary-title">Толковый словарь русского языка: 72500 слов и 7500 фразеологических выражений / С. И. Ожегов, Н. Ю. Шведова; Российская АН, Ин-т рус. яз., Российский фонд культуры. - 2-е изд., испр. и доп. - Москва: Азъ, 1994. – 907:</div>
+                <div class="definition">Жилое здание, строение. Каменный дом. Строить новый дом.</div>
+                <div class="definition">Своё жильё, а также семья, люди, живущие вместе, их хозяйство. Выйти из дома. Принять кого-нибудь в свой дом.</div>
+                <div class="definition">Место, где живут люди, объединённые общими интересами, условиями существования. Дом творчества. Дом учёных.</div>
+            </div>
+        </div>
+        
+        <div class="dictionary-entry">
+            <div class="dictionary-icon">📖</div>
+            <div>
+                <div class="dictionary-title">Большой энциклопедический словарь / гл. ред. А. М. Прохоров. - Москва: Советская энциклопедия; Санкт-Петербург: Фонд "Ленингр. галерея", 2002. – 1628:</div>
+                <div class="definition">Жилище, постоянное место проживания человека, семьи.</div>
+                <div class="definition">Учреждение, заведение, обслуживающее какие-либо общественные нужды (например, Дом культуры, Дом книги).</div>
+                <div class="definition">Династия, царствующий род (например, дом Романовых).</div>
+            </div>
+        </div>
+        
+        <div class="dictionary-entry">
+            <div class="dictionary-icon">✍️</div>
+            <div>
+                <div class="dictionary-title">Ушаков, Дмитрий Николаевич (1873–1942.) Большой толковый словарь русского языка: современная редакция / Д. Н. Ушаков. - Москва: Дом Славянской кн., 2008. – 959:</div>
+                <div class="definition">Здание, строение, предназначенное для жилья. «Большой каменный дом.» Гоголь.</div>
+                <div class="definition">Своё жилище, помещение, где кто-нибудь живёт, квартира. «Пригласить к себе домой.» «Выйти из дома.»</div>
+                <div class="definition">Семья, люди, живущие вместе одним хозяйством. «Весь дом заговорил об этом.»</div>
+                <div class="definition"><em>перен.</em> Учреждение, имеющее важное культурно-общественное значение или обслуживающее определённые нужды. Дом отдыха. Дом художника.</div>
+            </div>
+        </div>
+        
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">📚</div>
+                        <div>Книги о доме</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Словари и книги о доме</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">🏛️</div>
+                        <div>Архитектура</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Архитектура домов</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">👨‍👩‍👧‍👦</div>
+                        <div>Семья дома</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Семейный дом</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-icon">🗣️</div>
+        <h2>Пословицы и поговорки о Доме</h2>
+        
+        <div class="proverbs">
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #8B4513, #A0522D);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">🇷🇺</div>
+                        <div>Русский дом</div>
+                    </div>
+                </div>
+                <h3><span>🇷🇺</span> Русские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>В гостях хорошо, а дома лучше.</li>
+                    <li>Дома и стены помогают.</li>
+                    <li>Мой дом — моя крепость.</li>
+                    <li>Не дом хозяина красит, а хозяин дом.</li>
+                    <li>В родном доме и углы помогают.</li>
+                    <li>Хорошо тому, кто в своём дому.</li>
+                    <li>Без хозяина дом — сирота.</li>
+                    <li>Дом вести — не бородой трясти.</li>
+                </ul>
+            </div>
+            
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #D32F2F, #F44336);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">🇧🇾</div>
+                        <div>Белорусская хата</div>
+                    </div>
+                </div>
+                <h3><span>🇧🇾</span> Белорусские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>У сваёй хаце і сцяна дапамагае.</li>
+                    <li>Свая хатка — радасць і спакой.</li>
+                    <li>Кожны куцечак для гаспадара мілы.</li>
+                    <li>Добрая гаспадыня дом з карысцю вядзе.</li>
+                </ul>
+            </div>
+            
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #009688, #4DB6AC);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">🇦🇿</div>
+                        <div>Восточный дом</div>
+                    </div>
+                </div>
+                <h3><span>🇦🇿</span> Азербайджанские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>Свой дом, даже если из тростника, лучше, чем чужой дворец.</li>
+                    <li>Где бы ты ни был хорошо, дома лучше.</li>
+                    <li>Дом без хозяйки — мельница без воды.</li>
+                </ul>
+            </div>
+            
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #FF5722, #FF8A65);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">🇦🇲</div>
+                        <div>Каменный дом</div>
+                    </div>
+                </div>
+                <h3><span>🇦🇲</span> Армянские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>Дом, где нет хозяина, — гнездо, где нет птицы.</li>
+                    <li>Дом, построенный на камне, не рухнет.</li>
+                    <li>Дом держится на женщине.</li>
+                </ul>
+            </div>
+            
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #795548, #A1887F);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">🏔️</div>
+                        <div>Горный аул</div>
+                    </div>
+                </div>
+                <h3><span>🏔️</span> Дагестанские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>В родном ауле и собака своя дорога знает.</li>
+                    <li>Дом не в бревнах, а в ребрах (о важности семьи).</li>
+                </ul>
+            </div>
+            
+            <div class="proverb-block">
+                <div class="proverb-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #607D8B, #90A4AE);">
+                    <div style="text-align: center; color: white;">
+                        <div style="font-size: 2rem;">⛰️</div>
+                        <div>Горный дом</div>
+                    </div>
+                </div>
+                <h3><span>⛰️</span> Осетинские пословицы</h3>
+                <ul class="proverb-list">
+                    <li>Свой дом — это и стол, и постель.</li>
+                    <li>Даже если ты превратишь весь мир в сад, лучше родного дома не будет.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-icon">📜</div>
+        <h2>Литературные произведения о Доме</h2>
+        
+        <div class="quote">
+            «Дом — это не там, где живёшь, а там, где тебя понимают».
+            <div class="quote-author">Герман Гессе</div>
+        </div>
+        
+        <div class="quote">
+            «Мой дом везде, где есть небесный свод,<br>
+            Где только слышны звуки песен.<br>
+            Всё, в чём есть искра жизни, в нём живёт,<br>
+            Но для поэта он всего лишь песня».
+            <div class="quote-author">Михаил Лермонтов</div>
+        </div>
+        
+        <div class="quote">
+            «Три аршина земли нужны человеку для могилы, а вовсе не шесть — для дома».
+            <div class="quote-author">Лев Толстой, «Война и мир»</div>
+        </div>
+        
+        <div class="quote">
+            «...и понял я, что у каждого своя родина, своя хата, свой угол, своя клетушка, куда он прячет свои мысли и чувства».
+            <div class="quote-author">Максим Горький</div>
+        </div>
+        
+        <div class="quote">
+            «Ибо где сокровище ваше, там будет и сердце ваше».
+            <div class="quote-author">Евангелие от Матфея, 6:21</div>
+        </div>
+        
+        <div class="image-gallery">
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">📖</div>
+                        <div>Классика</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Классическая литература</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">✍️</div>
+                        <div>Творчество</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Писательское творчество</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center;">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">🏡</div>
+                        <div>Дом в книгах</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Образ дома в литературе</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-icon">🎨</div>
+        <h2>Кино, музыка, живопись о Доме</h2>
+        
+        <div class="culture-section">
+            <div class="culture-category">
+                <h3>Живопись</h3>
+                <div class="artwork-grid">
+                    <div class="artwork">
+                        <div class="artwork-placeholder">
+                            🏡
+                        </div>
+                        <div class="artwork-caption">«Семейный дом»</div>
+                    </div>
+                    <div class="artwork">
+                        <div class="artwork-placeholder">
+                            🎨
+                        </div>
+                        <div class="artwork-caption">«Домашний очаг»</div>
+                    </div>
+                </div>
+                <ul class="work-list art">
+                    <li><strong>«Опять двойка»</strong> — Фёдор Решетников (семейная сцена)</li>
+                    <li><strong>«Утро в сосновом лесу»</strong> — Иван Шишкин (природа как дом)</li>
+                    <li><strong>«Не ждали»</strong> — Илья Репин (возвращение домой)</li>
+                    <li><strong>«Купчиха за чаем»</strong> — Борис Кустодиев (домашний уют)</li>
+                </ul>
+            </div>
+            
+            <div class="culture-category">
+                <h3>Музыка</h3>
+                <div style="margin-bottom: 15px; text-align: center;">
+                    <div style="font-size: 4rem; color: #8B4513;">🎵</div>
+                </div>
+                <ul class="work-list">
+                    <li><strong>Машина времени — «Поворот»</strong> («...а дорога дальняя, а дом родной...»)</li>
+                    <li><strong>Владимир Высоцкий — «Баллада о детстве»</strong> («...где твой дом, открой, покажись...»)</li>
+                    <li><strong>Кино — «Мама, мы все тяжело больны»</strong> (тема отчего дома)</li>
+                    <li><strong>Lюбэ — «Конь»</strong> («...дом родной, ты поверь, не забыл я твоей заботы...»)</li>
+                    <li><strong>«Дом, милый дом»</strong> — русская народная песня</li>
+                </ul>
+            </div>
+            
+            <div class="culture-category">
+                <h3>Кино</h3>
+                <div style="margin-bottom: 15px; text-align: center;">
+                    <div style="font-size: 4rem; color: #8B4513;">🎬</div>
+                </div>
+                <ul class="work-list film">
+                    <li><strong>«Москва слезам не верит»</strong> (1980) — поиск своего дома в большом городе</li>
+                    <li><strong>«Ирония судьбы, или С лёгким паром!»</strong> (1975) — что значит чувствовать себя «дома»</li>
+                    <li><strong>«Доживём до понедельника»</strong> (1968) — школа как второй дом</li>
+                    <li><strong>«Один дома»</strong> (1990) — защита семейного гнезда</li>
+                    <li><strong>«Домовой»</strong> (2019) — домашний дух и семейные ценности</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: linear-gradient(135deg, #FFF8F0, #F5F0E6); border-radius: 8px;">
+            <h3 style="color: #8B4513; margin-bottom: 15px; text-align: center;">🏡 Дом в разных культурах</h3>
+            <div class="image-gallery">
+                <div class="gallery-item">
+                    <div class="gallery-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #8B4513, #A0522D);">
+                        <div style="text-align: center; color: white;">
+                            <div style="font-size: 3rem;">🇷🇺</div>
+                            <div>Русский дом</div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">Традиционный русский деревянный дом</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #009688, #4DB6AC);">
+                        <div style="text-align: center; color: white;">
+                            <div style="font-size: 3rem;">🕌</div>
+                            <div>Восточный дом</div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">Восточный дом с внутренним двором</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #607D8B, #90A4AE);">
+                        <div style="text-align: center; color: white;">
+                            <div style="font-size: 3rem;">🏢</div>
+                            <div>Городской дом</div>
+                        </div>
+                    </div>
+                    <div class="gallery-caption">Современный городской дом</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="image-gallery" style="margin-top: 30px;">
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #FFB74D, #FFCC80);">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">🛋️</div>
+                        <div>Уютный интерьер</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Уютный домашний интерьер</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(45deg, #AED581, #C5E1A5);">
+                    <div style="text-align: center; color: #5D4037;">
+                        <div style="font-size: 3rem;">🍽️</div>
+                        <div>Семейный обед</div>
+                    </div>
+                </div>
+                <div class="gallery-caption">Семейный обед дома</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="home-icon">🏠</div>
+        <p><strong>Сайт создан в рамках концепции "Дом"</strong></p>
+        <p>«Всякий дом отцовским именем держится»</p>
+        <p style="margin-top: 15px; color: #795548; font-size: 0.8rem;">Обновлено: <span id="current-date"></span></p>
+    </footer>
+
+    <script>
+        // Установка текущей даты в футере
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('ru-RU', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+        
+        // Добавляем эффект при наведении на блоки с пословицами
+        document.querySelectorAll('.proverb-block').forEach(block => {
+            block.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 5px 15px rgba(139, 69, 19, 0.15)';
+            });
+            block.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 2px 4px rgba(0,0,0,0.05)';
+            });
+        });
+        
+        // Добавляем случайную цитату при загрузке
+        const quotes = [
+            "Дом — это там, где вас любят и ждут.",
+            "Свой дом — своя крепость.",
+            "
